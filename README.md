@@ -28,6 +28,15 @@ A voice-first web app prototype that helps families and rural clinics in India f
 | Safety | Emergency words trigger a "call 112" banner; no medical advice; no blood substitution suggestions |
 | Fallbacks | Typed input and a tap-to-fill form when voice fails or is unsupported |
 
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | The main site: an animated landing page that, when clicked, opens the voice blood finder through a circular-wipe page transition |
+| `app.html` | The fuller first version of the finder, which also includes donor matching and free-camp alerts |
+
+On GitHub Pages, the live site is `https://<your-username>.github.io/<repo-name>/` and the fuller app is at `.../app.html`.
+
 ## Run it
 
 No build step and no dependencies.

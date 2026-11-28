@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RaktSetu – speak your blood request</title>
+<style>
+:root{--bg:#f4f7fa;--fg:#13202e;--mut:#5a6978;--card:#fff;--bd:#d9e1e9;--ac:#c1121f;--acf:#fff;--ok:#16794a;--wb:#fff1d6;--wf:#7a4b00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161f;--fg:#e8eef4;--mut:#9fb0c0;--card:#17222e;--bd:#2b3b4b;--ac:#ff5a67;--acf:#230509;--ok:#5fd09a;--wb:#3b2b0c;--wf:#f2c26b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e161f;--fg:#e8eef4;--mut:#9fb0c0;--card:#17222e;--bd:#2b3b4b;--ac:#ff5a67;--acf:#230509;--ok:#5fd09a;--wb:#3b2b0c;--wf:#f2c26b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--ac) 18%,transparent),transparent 62%),radial-gradient(700px 520px at -10% 28%,color-mix(in srgb,#2b7bd1 15%,transparent),transparent 62%),var(--bg);background-attachment:fixed;color:var(--fg);font:16px/1.5 system-ui,"Noto Sans","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Bengali",sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 32px}
+h1{font-size:2rem;margin:0 0 2px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--fg) 30%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.scene{position:relative;perspective:600px;width:96px;height:112px;flex:none}
+.scene::after{content:"";position:absolute;left:22px;right:22px;bottom:2px;height:10px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(4px)}
+.drop{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:sway 6s ease-in-out infinite}
+.drop i{position:absolute;left:18px;top:22px;width:60px;height:60px;border-radius:0 50% 50% 50%;background:var(--ac);filter:brightness(calc(.5 + var(--n)*.07));transform:translateZ(calc(var(--n)*5px - 20px)) rotate(-45deg)}
+.drop i:last-child::after{content:"";position:absolute;left:14%;top:14%;width:26%;height:26%;border-radius:50%;background:rgba(255,255,255,.6)}
+@keyframes sway{0%,100%{transform:translateY(0) rotateY(-30deg) rotateX(8deg)}50%{transform:translateY(-6px) rotateY(30deg) rotateX(-4deg)}}
+@media (prefers-reduced-motion:reduce){.drop{animation:none;transform:rotateY(-20deg)}}
+.sub{color:var(--mut);margin:0 0 14px}
+.sim{display:inline-block;background:var(--wb);color:var(--wf);border-radius:6px;padding:2px 8px;font-size:.8rem;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.chip{border:1.5px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 18px;font:inherit;min-height:48px;cursor:pointer;box-shadow:0 4px 0 var(--bd),0 8px 14px -6px rgba(10,30,60,.3);transition:transform .1s,box-shadow .1s}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+.chip[aria-pressed="true"]{border-color:var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 80%,#fff),var(--ac));color:var(--acf);font-weight:700;box-shadow:0 4px 0 color-mix(in srgb,var(--ac) 55%,#000),0 8px 14px -6px rgba(10,30,60,.4)}
+.hero{display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0 18px}
+#mic{width:120px;height:120px;border-radius:50%;border:0;margin-bottom:12px;background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--ac) 55%,#fff) 0,var(--ac) 48%,color-mix(in srgb,var(--ac) 65%,#000) 100%);color:var(--acf);font-size:2.8rem;cursor:pointer;box-shadow:0 10px 0 color-mix(in srgb,var(--ac) 50%,#000),0 20px 30px rgba(0,0,0,.35),inset 0 -8px 14px rgba(0,0,0,.22),inset 0 8px 12px rgba(255,255,255,.35);transition:transform .12s,box-shadow .12s}
+#mic:active{transform:translateY(8px);box-shadow:0 2px 0 color-mix(in srgb,var(--ac) 50%,#000),0 6px 12px rgba(0,0,0,.3),inset 0 -8px 14px rgba(0,0,0,.22),inset 0 8px 12px rgba(255,255,255,.35)}
+#mic.on{animation:p 1s infinite}
+@keyframes p{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#mic.on{animation:none}}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+#status{min-height:1.5em;text-align:center;font-weight:600}
+.row{display:flex;gap:8px;width:100%}
+input[type=text]{flex:1;min-height:48px;border:1.5px solid var(--bd);border-radius:10px;padding:0 12px;background:var(--card);color:var(--fg);font:inherit}
+.btn{min-height:48px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;padding:0 16px;cursor:pointer;box-shadow:0 4px 0 var(--bd),0 8px 14px -6px rgba(10,30,60,.3);transition:transform .1s,box-shadow .1s}
+.btn:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+.btn.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 80%,#fff),var(--ac));border-color:var(--ac);color:var(--acf);font-weight:700;box-shadow:0 4px 0 color-mix(in srgb,var(--ac) 55%,#000),0 8px 14px -6px rgba(10,30,60,.4)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.card{background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 30px -14px rgba(10,30,60,.45);transition:transform .15s ease-out;will-change:transform}
+.card h2{font-size:1.05rem;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:.85rem;color:var(--mut)}
+select{width:100%;min-height:48px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit;padding:0 8px}
+.yn{display:flex;gap:10px;margin-top:12px}.yn .btn{flex:1;font-size:1.1rem}
+.bank{border-top:1px solid var(--bd);padding:10px 0}.bank:first-of-type{border-top:0}
+.bank b{font-size:1.02rem}
+.u{font-size:1.4rem;font-weight:800;color:var(--ac)}
+.meta{color:var(--mut);font-size:.9rem}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.8rem;margin-right:6px;border:1px solid var(--bd)}
+.tag.w{background:var(--wb);color:var(--wf);border-color:transparent}
+.tag.v{color:var(--ok);border-color:var(--ok)}
+.alert{background:var(--ac);color:var(--acf);border-radius:10px;padding:10px 14px;font-weight:700;margin:12px 0}
+.note{background:var(--wb);color:var(--wf);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem}
+.links{display:flex;gap:10px;margin:6px 0 14px}.links .btn{flex:1}
+footer{color:var(--mut);font-size:.82rem;margin-top:24px;border-top:1px solid var(--bd);padding-top:12px}
+[hidden]{display:none!important}
+main{position:relative;z-index:1}
+.blobs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blobs b{position:absolute;border-radius:50%;filter:blur(64px);animation:fl 14s ease-in-out infinite alternate}
+.blobs b:nth-child(1){width:340px;height:340px;left:-90px;top:8%;background:var(--ac);opacity:.26}
+.blobs b:nth-child(2){width:300px;height:300px;right:-80px;bottom:6%;background:#2b7bd1;opacity:.24;animation-duration:18s}
+.blobs b:nth-child(3){width:200px;height:200px;left:40%;top:46%;background:#f5a524;opacity:.16;animation-duration:22s}
+@keyframes fl{to{transform:translate(70px,-90px) scale(1.25)}}
+main>*{animation:rise .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*85ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.96)}}
+.bank{animation:slide .6s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--k,0)*130ms)}
+@keyframes slide{from{opacity:0;transform:translateX(-36px) scale(.96)}}
+h1{background:linear-gradient(90deg,var(--fg),var(--ac),var(--fg));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:shim 5s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.chip[aria-pressed="true"]{animation:pop .45s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{40%{transform:scale(1.18) rotate(-2deg)}}
+#mic:not(.on):not(:active){animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-5px)}}
+.btn,.chip,#mic{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(5);opacity:0}}
+.wave{display:flex;gap:5px;align-items:center;height:30px;opacity:0;transition:opacity .3s}
+#mic.on+.wave,.talk .wave{opacity:1}
+.wave em{display:block;width:5px;height:28px;border-radius:3px;background:var(--ac);transform:scaleY(.2);animation:bar .9s ease-in-out infinite;animation-delay:calc(var(--j)*-.13s)}
+@keyframes bar{50%{transform:scaleY(1)}}
+.cf{position:fixed;left:50%;top:60%;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:9;animation:cf 1.2s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><b></b><b></b><b></b></div>
+<main>
+<span class="sim">Simulated demo data – not real stock</span>
+<div class="top"><div class="scene" aria-hidden="true"><div class="drop"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i></div></div><div><h1>RaktSetu</h1>
+<p class="sub" style="margin:0">Speak your blood request in your own language.</p></div></div>
+<div class="chips" id="langs" role="group" aria-label="Language"></div>
+<div id="emerg" class="alert" hidden>For a medical emergency call 112 now.</div>
+<section class="hero">
+<button id="mic" aria-label="Tap and speak your request">🎤</button>
+<div class="wave" aria-hidden="true"><em style="--j:0"></em><em style="--j:1"></em><em style="--j:2"></em><em style="--j:3"></em><em style="--j:4"></em><em style="--j:5"></em><em style="--j:6"></em></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="row"><input type="text" id="typed" placeholder="Or type: 2 units B-negative in Lucknow" aria-label="Type your request"><button class="btn" id="go">Send</button></div>
+<button class="btn" id="manual">Fill by tapping instead</button>
+</section>
+<section id="confirm" class="card" hidden>
+<h2 id="rb"></h2>
+<div class="grid">
+<div><label for="fg">Blood group</label><select id="fg"></select></div>
+<div><label for="fu">Units</label><select id="fu"></select></div>
+<div><label for="fc">Type</label><select id="fc"><option value="w">Whole blood</option><option value="p">Platelets</option></select></div>
+<div><label for="fcity">City</label><select id="fcity"></select></div>
+</div>
+<div class="yn"><button class="btn pri" id="yes"></button><button class="btn" id="no"></button></div>
+</section>
+<section id="results" hidden></section>
+<div class="links"><button class="btn" id="campbtn">Free camps near me</button></div>
+<section id="camps" hidden></section>
+<footer>RaktSetu is a coordination tool, not a medical service. Blood issuance, screening, and transfusion remain with licensed blood banks and doctors. Final eligibility screening happens at the blood bank. All blood banks, stock, donors and camps shown here are simulated. Tamil and Bengali wording needs native-speaker review.</footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const GR=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+const LANG={hi:"hi-IN",en:"en-IN",ta:"ta-IN",bn:"bn-IN"};
+const LN={hi:"हिंदी",en:"English",ta:"தமிழ்",bn:"বাংলা"};
+const CITY={
+Lucknow:{ll:[26.8467,80.9462],re:/lucknow|लखनऊ|லக்னோ|লখনউ/,n:{hi:"लखनऊ",en:"Lucknow",ta:"லக்னோ",bn:"লখনউ"}},
+Sitapur:{ll:[27.57,80.68],re:/sitapur|सीतापुर|சீதாபூர்|সীতাপুর/,n:{hi:"सीतापुर",en:"Sitapur",ta:"சீதாபூர்",bn:"সীতাপুর"}},
+Kanpur:{ll:[26.4499,80.3319],re:/kanpur|कानपुर|கான்பூர்|কানপুর/,n:{hi:"कानपुर",en:"Kanpur",ta:"கான்பூர்",bn:"কানপুর"}},
+Varanasi:{ll:[25.3176,82.9739],re:/varanasi|banaras|वाराणसी|बनारस|வாரணாசி|বারাণসী/,n:{hi:"वाराणसी",en:"Varanasi",ta:"வாரணாசி",bn:"বারাণসী"}}};
+const CN={w:{hi:"खून",en:"blood",ta:"இரத்தம்",bn:"রক্ত"},p:{hi:"प्लेटलेट्स",en:"platelets",ta:"பிளேட்லெட்",bn:"প্লেটলেট"}};
+const sp=g=>g.replace("+"," positive").replace("-"," negative");
+const T={
+hi:{hello:"नमस्ते। बताइए, किस खून की ज़रूरत है?",listen:"सुन रहा हूँ…",nos:"आवाज़ सुनाई नहीं दी। माइक दबाकर फिर बोलिए।",fill:"कुछ जानकारी छूट गई। कृपया ग्रुप, यूनिट और शहर चुनें।",
+rb:(g,u,c,ci)=>`आपको ${ci} में ${sp(g)} ${c} की ${u} यूनिट चाहिए। क्या यह सही है?`,yes:"हाँ",no:"नहीं",
+found:(n,ci)=>`${ci} के पास ${n} ब्लड बैंक मिले।`,line:(b,k,u,a)=>`${b}, ${k} किलोमीटर दूर, ${u} यूनिट, ${a}।`,ago:h=>`${h} घंटे पहले अपडेट`,
+none:"इस ग्रुप का स्टॉक पास में नहीं मिला। नज़दीकी ब्लड बैंक को फ़ोन करके पूछें।",camps:"आने वाले मुफ़्त शिविर:",unsup:"इस ब्राउज़र में आवाज़ उपलब्ध नहीं है। टाइप करें या चुनें।"},
+en:{hello:"Hello. Tell me what blood you need.",listen:"Listening…",nos:"I didn’t hear anything. Tap the mic and try again.",fill:"Something is missing. Please choose the group, units and city.",
+rb:(g,u,c,ci)=>`You need ${u} unit${u>1?"s":""} of ${sp(g)} ${c} in ${ci}. Is that correct?`,yes:"Yes",no:"No",
+found:(n,ci)=>`Found ${n} blood bank${n>1?"s":""} near ${ci}.`,line:(b,k,u,a)=>`${b}, ${k} kilometres away, ${u} units, ${a}.`,ago:h=>`updated ${h} hours ago`,
+none:"No stock of this group nearby. Please call the nearest blood banks to ask.",camps:"Upcoming free camps:",unsup:"Voice isn’t available in this browser. Type or tap instead."},
+ta:{hello:"வணக்கம். உங்களுக்கு என்ன இரத்தம் தேவை?",listen:"கேட்கிறேன்…",nos:"குரல் கேட்கவில்லை. மைக்கைத் தட்டி மீண்டும் பேசுங்கள்.",fill:"சில தகவல்கள் இல்லை. குழு, அலகுகள், நகரத்தைத் தேர்ந்தெடுங்கள்.",
+rb:(g,u,c,ci)=>`${ci} நகரத்தில் ${sp(g)} ${c} ${u} அலகு தேவை. சரியா?`,yes:"ஆம்",no:"இல்லை",
+found:(n,ci)=>`${ci} அருகே ${n} இரத்த வங்கிகள் கிடைத்தன.`,line:(b,k,u,a)=>`${b}, ${k} கிலோமீட்டர் தொலைவு, ${u} அலகு, ${a}.`,ago:h=>`${h} மணி நேரம் முன் புதுப்பிக்கப்பட்டது`,
+none:"இந்த குழுவின் இருப்பு அருகில் இல்லை. அருகிலுள்ள இரத்த வங்கிகளை அழைத்து கேளுங்கள்.",camps:"வரவிருக்கும் இலவச முகாம்கள்:",unsup:"இந்த உலாவியில் குரல் இல்லை. தட்டச்சு செய்யுங்கள்."},
+bn:{hello:"নমস্কার। আপনার কোন রক্ত দরকার?",listen:"শুনছি…",nos:"কিছু শোনা যায়নি। মাইক চেপে আবার বলুন।",fill:"কিছু তথ্য বাদ গেছে। গ্রুপ, ইউনিট ও শহর বেছে নিন।",
+rb:(g,u,c,ci)=>`আপনার ${ci} শহরে ${sp(g)} ${c} ${u} ইউনিট দরকার। ঠিক আছে?`,yes:"হ্যাঁ",no:"না",
+found:(n,ci)=>`${ci} এর কাছে ${n}টি ব্লাড ব্যাংক পাওয়া গেছে।`,line:(b,k,u,a)=>`${b}, ${k} কিলোমিটার দূরে, ${u} ইউনিট, ${a}।`,ago:h=>`${h} ঘণ্টা আগে আপডেট`,
+none:"এই গ্রুপের মজুত কাছে নেই। কাছের ব্লাড ব্যাংকে ফোন করে জিজ্ঞাসা করুন।",camps:"আসন্ন বিনামূল্যে শিবির:",unsup:"এই ব্রাউজারে ভয়েস নেই। টাইপ করুন।"}};
+let L=(()=>{try{return localStorage.getItem("rs-lang")||"hi"}catch(e){return"hi"}})();if(!LANG[L])L="hi";
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const BK=[["City Blood Bank","Lucknow",26.8467,80.9462],["Gomti Nagar Blood Centre","Lucknow",26.86,81.01],["Charbagh Blood Bank","Lucknow",26.83,80.92],["Medico Blood Centre","Lucknow",26.89,80.97],
+["Sitapur District Blood Bank","Sitapur",27.57,80.68],["Sitapur Blood Storage Centre","Sitapur",27.56,80.69],["Kanpur Central Blood Bank","Kanpur",26.4499,80.3319],["Swaroop Nagar Blood Bank","Kanpur",26.47,80.35],
+["Civil Lines Blood Centre","Kanpur",26.46,80.34],["Banaras Blood Bank","Varanasi",25.3176,82.9739],["Lanka Blood Centre","Varanasi",25.28,82.99],["Cantt Blood Bank","Varanasi",25.33,82.96]]
+.map((b,i)=>{const s={w:{},p:{}};GR.forEach(g=>{s.w[g]=Math.floor(rnd()*13)*(rnd()>.25);s.p[g]=Math.floor(rnd()*7)*(rnd()>.4)});return{n:b[0],c:b[1],ll:[b[2],b[3]],s,h:[2,.5,6,27,3,9,30,1,12,4,20,8][i]}});
+BK[0].s.w["B-"]=5;BK[4].s.w["B-"]=0;BK[5].s.w["B-"]=0;BK[1].s.w["B-"]=2;
+const DN=[["L-102","M",29,"B-","Lucknow",95],["L-118","F",34,"B-","Lucknow",100],["L-131","M",41,"B-","Lucknow",80],["L-140","F",26,"B-","Lucknow",130],["S-205","M",33,"B-","Sitapur",200],["K-301","M",38,"O+","Kanpur",120],["L-150","F",30,"O+","Lucknow",121],["L-151","M",45,"A+","Lucknow",91],["V-410","F",28,"AB-","Varanasi",150],["L-160","M",52,"O-","Lucknow",400]];
+const CP=[["Free health checkup, Aliganj Community Hall","Lucknow","30 Nov, 10 am"],["Blood donation drive, Sitapur District Hospital","Sitapur","3 Dec, 9 am"],["Diabetes and BP screening, Gomti Nagar","Lucknow","6 Dec, 8 am"],["Blood donation drive, Kanpur Civil Lines","Kanpur","12 Dec, 10 am"]];
+function km(a,b){const r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+const W={one:1,ek:1,"एक":1,"ஒன்று":1,"ஒரு":1,"এক":1,two:2,do:2,"दो":2,"இரண்டு":2,"ரெண்டு":2,"দুই":2,"দুটি":2,three:3,teen:3,"तीन":3,"மூன்று":3,"তিন":3,four:4,char:4,chaar:4,"चार":4,"நான்கு":4,"চার":4,five:5,paanch:5,panch:5,"पाँच":5,"पांच":5,"ஐந்து":5,"পাঁচ":5};
+function parse(s){
+let t=" "+s.toLowerCase()+" ";
+t=t.replace(/negative|neg\b|minus|नेगेटिव|निगेटिव|नेगटिव|माइनस|நெகட்டிவ்|நெகடிவ்|নেগেটিভ|মাইনাস/g," - ").replace(/positive|pos\b|plus|पॉज़िटिव|पॉजिटिव|पोजिटिव|प्लस|பாசிட்டிவ்|பாசிடிவ்|পজিটিভ|পজেটিভ|প্লাস/g," + ");
+const m=t.match(/(?<!\S)(ए\s?बी|ஏ\s?பி|এ\s?বি|ab|बी|பி|বি|b|ओ|ஓ|ও|o|ए|ஏ|এ|a)\s*([+-])/);
+let g=null;
+if(m){const k=m[1].replace(/\s/g,"");g=(/^(एबी|ஏபி|এবি|ab)$/.test(k)?"AB":/^(बी|பி|বি|b)$/.test(k)?"B":/^(ओ|ஓ|ও|o)$/.test(k)?"O":"A")+m[2]}
+let u=null;const d=t.match(/(?<!\d)(\d{1,2})(?!\d)/);
+if(d)u=+d[1];else for(const w of t.split(/[\s,.।]+/)){if(W[w]){u=W[w];break}}
+if(u>10)u=null;
+const c=/platelet|प्लेटलेट|பிளேட்லெட்|প্লেটলেট/.test(t)?"p":"w";
+let city=null;for(const k in CITY)if(CITY[k].re.test(t)){city=k;break}
+return{g,u,c,city,emerg:/bleeding|unconscious|accident|बेहोश|दुर्घटना|மயக்கம்|অজ্ঞান/.test(t)}}
+function speak(x){$("#status").textContent=x;if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=LANG[L];u.onstart=()=>document.body.classList.add("talk");u.onend=u.onerror=()=>document.body.classList.remove("talk");speechSynthesis.speak(u)}
+function setLang(l){L=l;try{localStorage.setItem("rs-lang",l)}catch(e){}
+document.querySelectorAll("#langs .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+$("#yes").textContent=T[l].yes;$("#no").textContent=T[l].no;
+$("#fcity").innerHTML='<option value="">—</option>'+Object.keys(CITY).map(k=>`<option value="${k}">${CITY[k].n[l]}</option>`).join("")}
+function fillForm(r){$("#fg").value=r.g||"";$("#fu").value=r.u||"";$("#fc").value=r.c||"w";$("#fcity").value=r.city||"";chk()}
+function cur(){return{g:$("#fg").value,u:+$("#fu").value,c:$("#fc").value,city:$("#fcity").value}}
+function chk(){const r=cur();$("#yes").disabled=!(r.g&&r.u&&r.city)}
+function handle(text){
+$("#results").hidden=true;
+const r=parse(text);$("#emerg").hidden=!r.emerg;
+$("#confirm").hidden=false;fillForm(r);
+if(r.g&&r.u&&r.city)readBack();else speak(T[L].fill)}
+function readBack(){const r=cur();const t=T[L].rb(r.g,r.u,CN[r.c][L],CITY[r.city].n[L]);$("#rb").textContent=t;speak(t)}
+function listen(){
+if(!SR){speak(T[L].unsup);return}
+window.speechSynthesis&&speechSynthesis.cancel();
+const r=new SR();r.lang=LANG[L];r.interimResults=false;r.maxAlternatives=1;let got=false;
+r.onstart=()=>{$("#mic").classList.add("on");$("#status").textContent=T[L].listen};
+r.onresult=e=>{got=true;const x=e.results[0][0].transcript;$("#typed").value=x;handle(x)};
+r.onerror=()=>{};
+r.onend=()=>{$("#mic").classList.remove("on");if(!got)speak(T[L].nos)};
+try{r.start()}catch(e){speak(T[L].nos)}}
+function search(){
+const q=cur(),ctr=CITY[q.city].ll,k=q.c==="w"?"w":"p";
+const all=BK.map(b=>({b,d:km(ctr,b.ll),u:b.s[k][q.g]})).sort((a,b)=>a.d-b.d);
+let used=0,list=[];
+for(const R of [50,100,200]){list=all.filter(x=>x.d<=R&&x.u>0);used=R;if(list.length)break}
+const none=!list.length;
+if(none){list=all.slice(0,5);used=0}
+list.sort((a,b)=>(b.u>=q.u)-(a.u>=q.u)||a.d-b.d);
+const top=list.slice(0,none?5:3),S=T[L],ci=CITY[q.city].n[L];
+let h=`<div class="card"><h2>${q.g} ${q.c==="w"?"whole blood":"platelets"} · ${q.u} unit${q.u>1?"s":""} · ${q.city}</h2>`;
+if(used>50)h+=`<div class="note">Nothing within 50 km. Search widened to ${used} km.</div>`;
+if(none)h+=`<div class="note">${S.none}</div>`;
+h+=top.map((x,i)=>{const hh=x.b.h<1?"<1":Math.round(x.b.h),old=x.b.h>24;
+return`<div class="bank" style="--k:${i}"><b>${x.b.n}</b> <span class="meta">${x.b.c} · ${Math.round(x.d)} km</span><div><span class="u">${x.u}</span> units of ${q.g} <span class="meta">(${q.u} needed)</span></div><div><span class="tag v">Verified (demo)</span><span class="tag ${old?"w":""}">Updated ${hh} h ago</span>${old?'<span class="tag w">May be outdated, please call to confirm</span>':""}</div><div style="margin-top:6px"><button class="btn" data-call="${x.b.n}">Call (demo)</button></div></div>`}).join("")+"</div>";
+const el=$("#results");el.innerHTML=h;el.hidden=false;countUp(el);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)el.scrollIntoView({behavior:"smooth",block:"start"});
+if(!none){const out=[S.found(top.length,ci)].concat(top.map(x=>S.line(x.b.n,Math.round(x.d),x.u,S.ago(x.b.h<1?"1":Math.round(x.b.h)))));speak(out.join(" "));donors(q,el)}
+else speak(S.none)}
+function donors(q,el){
+const ok=DN.filter(d=>d[3]===q.g&&d[2]>=18&&d[2]<=65&&d[5]>=(d[1]==="M"?90:120)&&km(CITY[d[4]].ll,CITY[q.city].ll)<=30);
+el.insertAdjacentHTML("beforeend",`<div class="card"><h2>Volunteer donors</h2><div class="meta">${ok.length?ok.length+" likely eligible, based on self-declared details.":"No likely eligible donors nearby. Please call the blood banks above."} Final eligibility screening happens at the blood bank.</div>${ok.length?'<div style="margin-top:8px"><button class="btn pri" id="alertd">Alert them</button></div><div id="dres" class="meta" style="margin-top:8px"></div>':""}</div>`);
+const b=$("#alertd");if(b)b.onclick=()=>{b.disabled=true;$("#dres").textContent=`Alerting ${ok.length} donor${ok.length>1?"s":""}…`;
+setTimeout(()=>{confetti();$("#dres").textContent=`Donor ${ok[0][0]} accepted. Contact (masked): 98••••••21. Ask the blood bank to arrange the donation.`},1500)}}
+function camps(){
+const q=$("#fcity").value,list=CP.filter(c=>!q||c[1]===q);const use=list.length?list:CP;
+$("#camps").innerHTML=`<div class="card"><h2>Free camps (simulated, verified organisers only)</h2>${use.map(c=>`<div class="bank"><b>${c[0]}</b><div class="meta">${c[1]} · ${c[2]}</div></div>`).join("")}</div>`;
+$("#camps").hidden=false;speak(T[L].camps+" "+use.slice(0,3).map(c=>c[0]+", "+c[2]).join(". "))}
+function init(){
+$("#langs").innerHTML=Object.keys(LN).map(l=>`<button class="chip" data-l="${l}" aria-pressed="false">${LN[l]}</button>`).join("");
+$("#langs").onclick=e=>{const l=e.target.dataset.l;if(l){setLang(l);speak(T[l].hello)}};
+$("#fg").innerHTML='<option value="">—</option>'+GR.map(g=>`<option>${g}</option>`).join("");
+$("#fu").innerHTML='<option value="">—</option>'+[1,2,3,4,5,6,7,8,9,10].map(n=>`<option>${n}</option>`).join("");
+["#fg","#fu","#fc","#fcity"].forEach(s=>$(s).onchange=()=>{chk();if($("#yes").disabled)return;readBack()});
+$("#mic").onclick=listen;
+$("#go").onclick=()=>{const v=$("#typed").value.trim();if(v)handle(v)};
+$("#typed").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
+$("#manual").onclick=()=>{$("#results").hidden=true;$("#confirm").hidden=false;fillForm({});$("#rb").textContent="";speak(T[L].fill)};
+$("#yes").onclick=search;
+$("#no").onclick=()=>{$("#results").hidden=true;$("#rb").textContent="";speak(T[L].fill)};
+$("#results").onclick=e=>{const n=e.target.dataset.call;if(n)alert("Demo only. In a real deployment this would dial "+n+".")};
+$("#campbtn").onclick=camps;
+setLang(L);$("#status").textContent=T[L].hello}
+[...document.querySelector("main").children].forEach((c,i)=>c.style.setProperty("--i",i));
+function countUp(root){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;root.querySelectorAll(".u").forEach(el=>{const n=+el.textContent,t0=performance.now();(function f(t){const p=Math.min((t-t0)/700,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const C=["#c1121f","#2b7bd1","#f5a524","#16a34a","#ffffff"];for(let i=0;i<36;i++){const e=document.createElement("i");e.className="cf";const a=Math.random()*Math.PI*2,v=120+Math.random()*180;e.style.cssText=`background:${C[i%5]};--x:${Math.cos(a)*v}px;--y:${Math.sin(a)*v-120}px;--r:${Math.random()*720-360}deg`;document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}}
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".btn,.chip,#mic");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height)/2;s.className="rip";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
+if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches){
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});
+document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
+init();
+</script>
+</body>
+</html>
