@@ -10,27 +10,38 @@
 :root[data-theme="dark"]{--bg:#0e161f;--fg:#e8eef4;--mut:#9fb0c0;--card:#17222e;--bd:#2b3b4b;--ac:#ff5a67;--acf:#230509;--ok:#5fd09a;--wb:#3b2b0c;--wf:#f2c26b;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,"Noto Sans","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Bengali",sans-serif}
+body{margin:0;background:radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--ac) 18%,transparent),transparent 62%),radial-gradient(700px 520px at -10% 28%,color-mix(in srgb,#2b7bd1 15%,transparent),transparent 62%),var(--bg);background-attachment:fixed;color:var(--fg);font:16px/1.5 system-ui,"Noto Sans","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Bengali",sans-serif}
 main{max-width:560px;margin:0 auto;padding:16px 16px 32px}
-h1{font-size:1.5rem;margin:4px 0 2px;letter-spacing:-.01em}
+h1{font-size:2rem;margin:0 0 2px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--fg) 30%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.scene{position:relative;perspective:600px;width:96px;height:112px;flex:none}
+.scene::after{content:"";position:absolute;left:22px;right:22px;bottom:2px;height:10px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(4px)}
+.drop{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:sway 6s ease-in-out infinite}
+.drop i{position:absolute;left:18px;top:22px;width:60px;height:60px;border-radius:0 50% 50% 50%;background:var(--ac);filter:brightness(calc(.5 + var(--n)*.07));transform:translateZ(calc(var(--n)*5px - 20px)) rotate(-45deg)}
+.drop i:last-child::after{content:"";position:absolute;left:14%;top:14%;width:26%;height:26%;border-radius:50%;background:rgba(255,255,255,.6)}
+@keyframes sway{0%,100%{transform:translateY(0) rotateY(-30deg) rotateX(8deg)}50%{transform:translateY(-6px) rotateY(30deg) rotateX(-4deg)}}
+@media (prefers-reduced-motion:reduce){.drop{animation:none;transform:rotateY(-20deg)}}
 .sub{color:var(--mut);margin:0 0 14px}
 .sim{display:inline-block;background:var(--wb);color:var(--wf);border-radius:6px;padding:2px 8px;font-size:.8rem;margin-bottom:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
-.chip{border:1.5px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 16px;font:inherit;min-height:48px;cursor:pointer}
-.chip[aria-pressed="true"]{border-color:var(--ac);background:var(--ac);color:var(--acf);font-weight:600}
+.chip{border:1.5px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 18px;font:inherit;min-height:48px;cursor:pointer;box-shadow:0 4px 0 var(--bd),0 8px 14px -6px rgba(10,30,60,.3);transition:transform .1s,box-shadow .1s}
+.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+.chip[aria-pressed="true"]{border-color:var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 80%,#fff),var(--ac));color:var(--acf);font-weight:700;box-shadow:0 4px 0 color-mix(in srgb,var(--ac) 55%,#000),0 8px 14px -6px rgba(10,30,60,.4)}
 .hero{display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0 18px}
-#mic{width:112px;height:112px;border-radius:50%;border:0;background:var(--ac);color:var(--acf);font-size:2.6rem;cursor:pointer;box-shadow:0 0 0 8px color-mix(in srgb,var(--ac) 18%,transparent)}
+#mic{width:120px;height:120px;border-radius:50%;border:0;margin-bottom:12px;background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--ac) 55%,#fff) 0,var(--ac) 48%,color-mix(in srgb,var(--ac) 65%,#000) 100%);color:var(--acf);font-size:2.8rem;cursor:pointer;box-shadow:0 10px 0 color-mix(in srgb,var(--ac) 50%,#000),0 20px 30px rgba(0,0,0,.35),inset 0 -8px 14px rgba(0,0,0,.22),inset 0 8px 12px rgba(255,255,255,.35);transition:transform .12s,box-shadow .12s}
+#mic:active{transform:translateY(8px);box-shadow:0 2px 0 color-mix(in srgb,var(--ac) 50%,#000),0 6px 12px rgba(0,0,0,.3),inset 0 -8px 14px rgba(0,0,0,.22),inset 0 8px 12px rgba(255,255,255,.35)}
 #mic.on{animation:p 1s infinite}
-@keyframes p{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--ac) 10%,transparent)}}
+@keyframes p{50%{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){#mic.on{animation:none}}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 #status{min-height:1.5em;text-align:center;font-weight:600}
 .row{display:flex;gap:8px;width:100%}
 input[type=text]{flex:1;min-height:48px;border:1.5px solid var(--bd);border-radius:10px;padding:0 12px;background:var(--card);color:var(--fg);font:inherit}
-.btn{min-height:48px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;padding:0 16px;cursor:pointer}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--acf);font-weight:700}
+.btn{min-height:48px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;padding:0 16px;cursor:pointer;box-shadow:0 4px 0 var(--bd),0 8px 14px -6px rgba(10,30,60,.3);transition:transform .1s,box-shadow .1s}
+.btn:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+.btn.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 80%,#fff),var(--ac));border-color:var(--ac);color:var(--acf);font-weight:700;box-shadow:0 4px 0 color-mix(in srgb,var(--ac) 55%,#000),0 8px 14px -6px rgba(10,30,60,.4)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0}
+.card{background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 30px -14px rgba(10,30,60,.45);transition:transform .15s ease-out;will-change:transform}
 .card h2{font-size:1.05rem;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{display:block;font-size:.85rem;color:var(--mut)}
@@ -48,17 +59,46 @@ select{width:100%;min-height:48px;border:1.5px solid var(--bd);border-radius:10p
 .links{display:flex;gap:10px;margin:6px 0 14px}.links .btn{flex:1}
 footer{color:var(--mut);font-size:.82rem;margin-top:24px;border-top:1px solid var(--bd);padding-top:12px}
 [hidden]{display:none!important}
+main{position:relative;z-index:1}
+.blobs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blobs b{position:absolute;border-radius:50%;filter:blur(64px);animation:fl 14s ease-in-out infinite alternate}
+.blobs b:nth-child(1){width:340px;height:340px;left:-90px;top:8%;background:var(--ac);opacity:.26}
+.blobs b:nth-child(2){width:300px;height:300px;right:-80px;bottom:6%;background:#2b7bd1;opacity:.24;animation-duration:18s}
+.blobs b:nth-child(3){width:200px;height:200px;left:40%;top:46%;background:#f5a524;opacity:.16;animation-duration:22s}
+@keyframes fl{to{transform:translate(70px,-90px) scale(1.25)}}
+main>*{animation:rise .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*85ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.96)}}
+.bank{animation:slide .6s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--k,0)*130ms)}
+@keyframes slide{from{opacity:0;transform:translateX(-36px) scale(.96)}}
+h1{background:linear-gradient(90deg,var(--fg),var(--ac),var(--fg));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:shim 5s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.chip[aria-pressed="true"]{animation:pop .45s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{40%{transform:scale(1.18) rotate(-2deg)}}
+#mic:not(.on):not(:active){animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-5px)}}
+.btn,.chip,#mic{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(5);opacity:0}}
+.wave{display:flex;gap:5px;align-items:center;height:30px;opacity:0;transition:opacity .3s}
+#mic.on+.wave,.talk .wave{opacity:1}
+.wave em{display:block;width:5px;height:28px;border-radius:3px;background:var(--ac);transform:scaleY(.2);animation:bar .9s ease-in-out infinite;animation-delay:calc(var(--j)*-.13s)}
+@keyframes bar{50%{transform:scaleY(1)}}
+.cf{position:fixed;left:50%;top:60%;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:9;animation:cf 1.2s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div class="blobs" aria-hidden="true"><b></b><b></b><b></b></div>
 <main>
 <span class="sim">Simulated demo data – not real stock</span>
-<h1>RaktSetu</h1>
-<p class="sub">Speak your blood request in your own language.</p>
+<div class="top"><div class="scene" aria-hidden="true"><div class="drop"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i></div></div><div><h1>RaktSetu</h1>
+<p class="sub" style="margin:0">Speak your blood request in your own language.</p></div></div>
 <div class="chips" id="langs" role="group" aria-label="Language"></div>
 <div id="emerg" class="alert" hidden>For a medical emergency call 112 now.</div>
 <section class="hero">
 <button id="mic" aria-label="Tap and speak your request">🎤</button>
+<div class="wave" aria-hidden="true"><em style="--j:0"></em><em style="--j:1"></em><em style="--j:2"></em><em style="--j:3"></em><em style="--j:4"></em><em style="--j:5"></em><em style="--j:6"></em></div>
 <div id="status" role="status" aria-live="polite"></div>
 <div class="row"><input type="text" id="typed" placeholder="Or type: 2 units B-negative in Lucknow" aria-label="Type your request"><button class="btn" id="go">Send</button></div>
 <button class="btn" id="manual">Fill by tapping instead</button>
@@ -132,7 +172,7 @@ if(u>10)u=null;
 const c=/platelet|प्लेटलेट|பிளேட்லெட்|প্লেটলেট/.test(t)?"p":"w";
 let city=null;for(const k in CITY)if(CITY[k].re.test(t)){city=k;break}
 return{g,u,c,city,emerg:/bleeding|unconscious|accident|बेहोश|दुर्घटना|மயக்கம்|অজ্ঞান/.test(t)}}
-function speak(x){$("#status").textContent=x;if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=LANG[L];speechSynthesis.speak(u)}
+function speak(x){$("#status").textContent=x;if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=LANG[L];u.onstart=()=>document.body.classList.add("talk");u.onend=u.onerror=()=>document.body.classList.remove("talk");speechSynthesis.speak(u)}
 function setLang(l){L=l;try{localStorage.setItem("rs-lang",l)}catch(e){}
 document.querySelectorAll("#langs .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
 $("#yes").textContent=T[l].yes;$("#no").textContent=T[l].no;
@@ -167,16 +207,16 @@ const top=list.slice(0,none?5:3),S=T[L],ci=CITY[q.city].n[L];
 let h=`<div class="card"><h2>${q.g} ${q.c==="w"?"whole blood":"platelets"} · ${q.u} unit${q.u>1?"s":""} · ${q.city}</h2>`;
 if(used>50)h+=`<div class="note">Nothing within 50 km. Search widened to ${used} km.</div>`;
 if(none)h+=`<div class="note">${S.none}</div>`;
-h+=top.map(x=>{const hh=x.b.h<1?"<1":Math.round(x.b.h),old=x.b.h>24;
-return`<div class="bank"><b>${x.b.n}</b> <span class="meta">${x.b.c} · ${Math.round(x.d)} km</span><div><span class="u">${x.u}</span> units of ${q.g} <span class="meta">(${q.u} needed)</span></div><div><span class="tag v">Verified (demo)</span><span class="tag ${old?"w":""}">Updated ${hh} h ago</span>${old?'<span class="tag w">May be outdated, please call to confirm</span>':""}</div><div style="margin-top:6px"><button class="btn" data-call="${x.b.n}">Call (demo)</button></div></div>`}).join("")+"</div>";
-const el=$("#results");el.innerHTML=h;el.hidden=false;
+h+=top.map((x,i)=>{const hh=x.b.h<1?"<1":Math.round(x.b.h),old=x.b.h>24;
+return`<div class="bank" style="--k:${i}"><b>${x.b.n}</b> <span class="meta">${x.b.c} · ${Math.round(x.d)} km</span><div><span class="u">${x.u}</span> units of ${q.g} <span class="meta">(${q.u} needed)</span></div><div><span class="tag v">Verified (demo)</span><span class="tag ${old?"w":""}">Updated ${hh} h ago</span>${old?'<span class="tag w">May be outdated, please call to confirm</span>':""}</div><div style="margin-top:6px"><button class="btn" data-call="${x.b.n}">Call (demo)</button></div></div>`}).join("")+"</div>";
+const el=$("#results");el.innerHTML=h;el.hidden=false;countUp(el);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)el.scrollIntoView({behavior:"smooth",block:"start"});
 if(!none){const out=[S.found(top.length,ci)].concat(top.map(x=>S.line(x.b.n,Math.round(x.d),x.u,S.ago(x.b.h<1?"1":Math.round(x.b.h)))));speak(out.join(" "));donors(q,el)}
 else speak(S.none)}
 function donors(q,el){
 const ok=DN.filter(d=>d[3]===q.g&&d[2]>=18&&d[2]<=65&&d[5]>=(d[1]==="M"?90:120)&&km(CITY[d[4]].ll,CITY[q.city].ll)<=30);
 el.insertAdjacentHTML("beforeend",`<div class="card"><h2>Volunteer donors</h2><div class="meta">${ok.length?ok.length+" likely eligible, based on self-declared details.":"No likely eligible donors nearby. Please call the blood banks above."} Final eligibility screening happens at the blood bank.</div>${ok.length?'<div style="margin-top:8px"><button class="btn pri" id="alertd">Alert them</button></div><div id="dres" class="meta" style="margin-top:8px"></div>':""}</div>`);
 const b=$("#alertd");if(b)b.onclick=()=>{b.disabled=true;$("#dres").textContent=`Alerting ${ok.length} donor${ok.length>1?"s":""}…`;
-setTimeout(()=>{$("#dres").textContent=`Donor ${ok[0][0]} accepted. Contact (masked): 98••••••21. Ask the blood bank to arrange the donation.`},1500)}}
+setTimeout(()=>{confetti();$("#dres").textContent=`Donor ${ok[0][0]} accepted. Contact (masked): 98••••••21. Ask the blood bank to arrange the donation.`},1500)}}
 function camps(){
 const q=$("#fcity").value,list=CP.filter(c=>!q||c[1]===q);const use=list.length?list:CP;
 $("#camps").innerHTML=`<div class="card"><h2>Free camps (simulated, verified organisers only)</h2>${use.map(c=>`<div class="bank"><b>${c[0]}</b><div class="meta">${c[1]} · ${c[2]}</div></div>`).join("")}</div>`;
@@ -196,6 +236,13 @@ $("#no").onclick=()=>{$("#results").hidden=true;$("#rb").textContent="";speak(T[
 $("#results").onclick=e=>{const n=e.target.dataset.call;if(n)alert("Demo only. In a real deployment this would dial "+n+".")};
 $("#campbtn").onclick=camps;
 setLang(L);$("#status").textContent=T[L].hello}
+[...document.querySelector("main").children].forEach((c,i)=>c.style.setProperty("--i",i));
+function countUp(root){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;root.querySelectorAll(".u").forEach(el=>{const n=+el.textContent,t0=performance.now();(function f(t){const p=Math.min((t-t0)/700,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const C=["#c1121f","#2b7bd1","#f5a524","#16a34a","#ffffff"];for(let i=0;i<36;i++){const e=document.createElement("i");e.className="cf";const a=Math.random()*Math.PI*2,v=120+Math.random()*180;e.style.cssText=`background:${C[i%5]};--x:${Math.cos(a)*v}px;--y:${Math.sin(a)*v-120}px;--r:${Math.random()*720-360}deg`;document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}}
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".btn,.chip,#mic");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height)/2;s.className="rip";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
+if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches){
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});
+document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
 init();
 </script>
 </body>
