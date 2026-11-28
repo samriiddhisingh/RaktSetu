@@ -32,7 +32,9 @@ A voice-first web app prototype that helps families and rural clinics in India f
 
 | File | What it is |
 |---|---|
-| `index.html` | The main site: an animated landing page that, when clicked, opens the voice blood finder through a circular-wipe page transition |
+| `index.html` | Markup for the main site: an animated landing page that, when clicked, opens the voice blood finder through a circular-wipe page transition |
+| `styles.css` | Theme tokens (light and dark), 3D drop, glass cards, animations, finder UI |
+| `app.js` | Voice input, multilingual parser, read-back, search, spoken replies and the page transition |
 | `app.html` | The fuller first version of the finder, which also includes donor matching and free-camp alerts |
 
 On GitHub Pages, the live site is `https://samriiddhisingh.github.io/RaktSetu/` and the fuller app is at `.../app.html`.
@@ -43,13 +45,13 @@ On GitHub Pages, the live site is `https://samriiddhisingh.github.io/RaktSetu/` 
 docker compose up --build
 ```
 
-Then open http://localhost:8080 in Chrome or Edge. The microphone works on `localhost`. Stop it with `Ctrl+C`, then `docker compose down`.
+Then open http://localhost:3000 in Chrome or Edge. The microphone works on `localhost`. Stop it with `Ctrl+C`, then `docker compose down`.
 
 Without Compose:
 
 ```bash
 docker build -t raktsetu .
-docker run --rm -p 8080:80 raktsetu
+docker run --rm -p 3000:80 raktsetu
 ```
 
 `docs/DEMO_SCRIPT.md` holds the script for the demo video.
