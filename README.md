@@ -35,15 +35,32 @@ A voice-first web app prototype that helps families and rural clinics in India f
 | `index.html` | The main site: an animated landing page that, when clicked, opens the voice blood finder through a circular-wipe page transition |
 | `app.html` | The fuller first version of the finder, which also includes donor matching and free-camp alerts |
 
-On GitHub Pages, the live site is `https://<your-username>.github.io/<repo-name>/` and the fuller app is at `.../app.html`.
+On GitHub Pages, the live site is `https://samriiddhisingh.github.io/RaktSetu/` and the fuller app is at `.../app.html`.
 
-## Run it
+## Run with Docker (one command)
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:8080 in Chrome or Edge. The microphone works on `localhost`. Stop it with `Ctrl+C`, then `docker compose down`.
+
+Without Compose:
+
+```bash
+docker build -t raktsetu .
+docker run --rm -p 8080:80 raktsetu
+```
+
+`docs/DEMO_SCRIPT.md` holds the script for the demo video.
+
+## Run it without Docker
 
 No build step and no dependencies.
 
 ```bash
-git clone https://github.com/<your-username>/raktsetu.git
-cd raktsetu
+git clone https://github.com/samriiddhisingh/RaktSetu.git
+cd RaktSetu
 python3 -m http.server 8000
 # open http://localhost:8000 in Chrome or Edge
 ```
@@ -57,7 +74,7 @@ Opening `index.html` directly may block the microphone. Use `localhost` or HTTPS
 1. Push this repo to GitHub.
 2. Repo **Settings → Pages → Build and deployment → Deploy from a branch**.
 3. Pick branch `main`, folder `/ (root)`, and save.
-4. Your app is live at `https://<your-username>.github.io/raktsetu/` (HTTPS, so the microphone works).
+4. Your app is live at `https://samriiddhisingh.github.io/RaktSetu/` (HTTPS, so the microphone works).
 
 ## How it works
 
